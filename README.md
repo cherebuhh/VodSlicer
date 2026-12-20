@@ -18,9 +18,22 @@
 - [Avalonia UI](https://avaloniaui.net/) (C#, .NET 10)
 - TwitchDownloaderCore — загрузка VOD
 
+## Структура
+
+- `src/VodSlicer/` — приложение (WinUI 3, .NET 10, Windows App SDK)
+- `src/TwitchDownloaderCore/` — ядро загрузки, вендоренная копия [TwitchDownloaderCore](https://github.com/lay295/TwitchDownloader) v1.56.7 (MIT)
+
+## Сборка
+
+Нужен .NET 10 SDK и Windows 10/11 x64:
+
+```powershell
+dotnet build src/VodSlicer/VodSlicer.csproj -c Debug -p:Platform=x64
+```
+
 ## Статус
 
-В разработке. Каркас приложения появится после установки .NET 10 SDK.
+В разработке: каркас приложения собирается и запускается, интерфейс ещё не готов.
 
 ## Лицензия
 
