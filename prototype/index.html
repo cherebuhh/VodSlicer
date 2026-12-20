@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VodSlicer — прототип интерфейса (Windows 11)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l9 12M18 4L9 16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.2-4.2M12 15l4.2-4.2M5 19.5h14"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2 2.5h7.4A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 5v14M16 5v14M3 10h5M3 14h5M16 10h5M16 14h5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3l1.7 4.8L17.5 9.5l-4.8 1.7L11 16l-1.7-4.8L4.5 9.5l4.8-1.7z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.3v13.4L19 12z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.6v.2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5l7 7 7-7"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+</svg>
+
+<div class="stage">
+  <div class="board" id="board">
+
+    <!-- prototype-only controls (not part of the app design) -->
+    <div class="proto">
+      <div class="proto-label"><span class="proto-dot"></span><span data-i18n="proto.label">Прототип интерфейса</span><span>·</span><b>VodSlicer</b><span>·</span><span>Windows 11 / WinUI 3</span></div>
+      <div class="proto-controls">
+        <div class="seg" id="viewSwitch">
+          <button type="button" data-view="loading" data-i18n="view.loading">Ссылка</button>
+          <button type="button" data-view="loaded" class="on" data-i18n="view.loaded">Видео загружено</button>
+          <button type="button" data-view="downloading" data-i18n="view.downloading">Скачивание</button>
+          <button type="button" data-view="done" data-i18n="view.done">Готово</button>
+        </div>
+        <div class="seg" id="langSwitch">
+          <button type="button" data-lang="ru" class="on">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <div class="seg" id="themeSwitch">
+          <button type="button" data-theme="dark" class="on" data-i18n-title="theme.dark"><svg class="ico"><use href="#i-moon"/></svg></button>
+          <button type="button" data-theme="light" data-i18n-title="theme.light"><svg class="ico"><use href="#i-sun"/></svg></button>
+        </div>
+        <div class="seg" id="accentSwitch">
+          <button type="button" class="swatch on" data-accent="blue" data-i18n-title="accent.color"></button>
+          <button type="button" class="swatch" data-accent="violet" data-i18n-title="accent.color"></button>
+          <button type="button" class="swatch" data-accent="green" data-i18n-title="accent.color"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- app window -->
+    <div class="window" id="app" data-view="loaded">
+
+      <div class="titlebar">
+        <div class="brand">
+          <div class="logo"><svg class="ico"><use href="#i-cut"/></svg></div>
+          <span class="brand-name">VodSlicer</span>
+        </div>
+        <div class="titlebar-right">
+          <button class="tb-btn" type="button" data-i18n-title="tb.settings"><svg class="ico"><use href="#i-settings"/></svg></button>
+          <div class="winctl" aria-hidden="true">
+            <button type="button" tabindex="-1"><svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1"/></svg></button>
+            <button type="button" tabindex="-1"><svg viewBox="0 0 10 10" fill="none"><rect x="0.5" y="0.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1"/></svg></button>
+            <button type="button" class="close" tabindex="-1"><svg viewBox="0 0 10 10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9" stroke="currentColor" stroke-width="1"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="page.title">Нарезка записи</h1>
+            <p class="page-sub" data-i18n="page.sub">Вставьте ссылку на запись Twitch — скачаем только нужный отрезок</p>
+          </div>
+        </div>
+
+        <div class="urlrow">
+          <label class="tbx">
+            <svg class="ico"><use href="#i-link"/></svg>
+            <input id="urlInput" type="text" spellcheck="false" autocomplete="off" data-i18n-ph="url.ph" value="https://www.twitch.tv/videos/2456789012">
+          </label>
+          <button class="btn accent" id="getBtn" type="button">
+            <span class="spinner" id="getSpinner"></span><span id="getLabel" data-i18n="url.get">Получить</span>
+          </button>
+        </div>
+
+        <div class="grid">
+
+          <aside class="card video-card">
+            <div class="video-real">
+              <div class="thumb">
+                <div class="thumb-art"></div>
+                <div class="thumb-chat" aria-hidden="true">
+                  <div class="bubble" style="--w:90%"></div>
+                  <div class="bubble" style="--w:66%"></div>
+                  <div class="bubble" style="--w:80%"></div>
+                  <div class="bubble" style="--w:54%"></div>
+                  <div class="bubble" style="--w:72%"></div>
+                </div>
+                <span class="thumb-badge" data-i18n="video.badge">Запись</span>
+                <span class="thumb-dur">4:12:37</span>
+              </div>
+              <h2 class="video-title" data-i18n="video.title">Разбор патча, игры с чатом и немного хаоса</h2>
+              <div class="video-meta">
+                <span class="avatar">S</span>
+                <span class="streamer">StreamerName</span>
+                <span class="dot"></span>
+                <span data-i18n="video.date">12 дек 2026</span>
+              </div>
+              <div class="video-props">
+                <div class="prop"><span data-i18n="prop.game">Категория</span><span data-i18n="video.game">Just Chatting</span></div>
+                <div class="prop"><span data-i18n="prop.views">Просмотры</span><span data-i18n="video.views">12,4 тыс.</span></div>
+                <div class="prop"><span data-i18n="prop.len">Длительность</span><span>4:12:37</span></div>
+              </div>
+            </div>
+            <div class="video-skel">
+              <div class="sk sk-thumb"></div>
+              <div class="sk sk-line" style="width:88%;height:18px;margin-top:16px"></div>
+              <div class="sk sk-line" style="width:58%;height:18px"></div>
+              <div class="sk sk-line" style="width:46%;margin-top:16px"></div>
+              <div class="sk sk-line" style="width:36%"></div>
+              <div class="sk sk-line" style="width:52%"></div>
+              <div class="sk sk-line" style="width:40%"></div>
+            </div>
+          </aside>
+
+          <section class="panel">
+
+            <!-- form view: loading + loaded -->
+            <div class="form-view">
+              <div class="form-real">
+                <div class="card rows">
+                  <div class="row">
+                    <span class="row-ico"><svg class="ico"><use href="#i-monitor"/></svg></span>
+                    <div class="row-text">
+                      <span class="row-title" data-i18n="sec.quality">Качество</span>
+                      <span class="row-desc" id="qualityDesc"></span>
+                    </div>
+                    <div class="row-ctl">
+                      <span class="combo-wrap">
+                        <select class="combo" id="qualitySelect" data-i18n-title="sec.quality"></select>
+                        <svg class="ico chev"><use href="#i-chevron"/></svg>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="row row-trim">
+                    <div class="row-main">
+                      <span class="row-ico"><svg class="ico"><use href="#i-cut"/></svg></span>
+                      <div class="row-text">
+                        <span class="row-title" data-i18n="sec.trim">Отрезок</span>
+                        <span class="row-desc" id="trimDesc"></span>
+                      </div>
+                      <div class="row-ctl">
+                        <label class="tbx tbx-time"><input id="startInput" type="text" inputmode="numeric" maxlength="8" spellcheck="false" autocomplete="off" value="00:25:10"></label>
+                        <span class="trim-arrow"><svg class="ico"><use href="#i-arrow"/></svg></span>
+                        <label class="tbx tbx-time"><input id="endInput" type="text" inputmode="numeric" maxlength="8" spellcheck="false" autocomplete="off" value="00:58:42"></label>
+                      </div>
+                    </div>
+                    <div class="timeline">
+                      <div class="tl-track">
+                        <div class="tl-fill" id="tlFill"></div>
+                        <span class="tl-handle" id="tlStart"></span>
+                        <span class="tl-handle" id="tlEnd"></span>
+                      </div>
+                      <div class="tl-caps"><span>00:00:00</span><span>04:12:37</span></div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <span class="row-ico"><svg class="ico"><use href="#i-folder"/></svg></span>
+                    <div class="row-text">
+                      <span class="row-title" data-i18n="sec.folder">Папка</span>
+                      <span class="row-desc">D:\Записи\Twitch</span>
+                    </div>
+                    <div class="row-ctl">
+                      <button class="btn" type="button" data-i18n="save.change">Изменить</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card save-card">
+                  <div class="file-row">
+                    <span class="file-ico"><svg class="ico"><use href="#i-film"/></svg></span>
+                    <span class="file-name" id="fileNameEl"></span>
+                    <span class="pill"><svg class="ico"><use href="#i-spark"/></svg><span data-i18n="save.auto">Автонумерация</span></span>
+                  </div>
+                  <div class="infobar">
+                    <svg class="ico"><use href="#i-info"/></svg>
+                    <span id="fileHint"></span>
+                  </div>
+                </div>
+
+                <div class="actions">
+                  <button class="btn accent big" id="downloadBtn" type="button">
+                    <svg class="ico"><use href="#i-download"/></svg><span id="downloadLabel">Скачать отрезок</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-skel" aria-hidden="true">
+                <div class="card">
+                  <div class="sk-rows">
+                    <div class="sk-srow">
+                      <div class="sk" style="width:20px;height:20px"></div>
+                      <div class="grow"><div class="sk sk-line" style="width:88px"></div><div class="sk" style="width:150px;height:10px;margin-top:7px"></div></div>
+                      <div class="sk" style="width:216px;height:34px"></div>
+                    </div>
+                    <div class="sk-srow">
+                      <div class="sk" style="width:20px;height:20px"></div>
+                      <div class="grow"><div class="sk sk-line" style="width:74px"></div><div class="sk" style="width:120px;height:10px;margin-top:7px"></div></div>
+                      <div class="sk" style="width:112px;height:34px"></div>
+                      <div class="sk" style="width:112px;height:34px"></div>
+                    </div>
+                    <div class="sk-srow">
+                      <div class="sk" style="width:20px;height:20px"></div>
+                      <div class="grow"><div class="sk sk-line" style="width:64px"></div><div class="sk" style="width:140px;height:10px;margin-top:7px"></div></div>
+                      <div class="sk" style="width:92px;height:34px"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card" style="padding:12px 14px">
+                  <div class="sk sk-line" style="width:54%;height:14px"></div>
+                  <div class="sk" style="height:38px;margin-top:10px"></div>
+                </div>
+                <div class="actions"><div class="sk" style="width:224px;height:36px"></div></div>
+              </div>
+            </div>
+
+            <!-- progress card: downloading -->
+            <div class="card progress-card">
+              <div class="pg-head">
+                <span class="pg-ring"></span>
+                <div>
+                  <div class="pg-title" data-i18n="pg.title">Скачиваем отрезок</div>
+                  <div class="pg-sub" id="pgFile"></div>
+                </div>
+              </div>
+              <div class="pg-main">
+                <div class="pg-pct">62%</div>
+                <div class="pg-note" data-i18n="pg.note">Фрагменты: 2 431 из 3 920</div>
+              </div>
+              <div class="pg-bar"><div class="pg-bar-fill"></div></div>
+              <div class="pg-stats">
+                <div class="pg-stat"><span class="pg-stat-cap" data-i18n="pg.speed">Скорость</span><span class="pg-stat-val" id="pgSpeed">8,4 МБ/с</span></div>
+                <div class="pg-stat"><span class="pg-stat-cap" data-i18n="pg.left">Осталось</span><span class="pg-stat-val" id="pgLeft">≈ 2 мин 10 с</span></div>
+                <div class="pg-stat"><span class="pg-stat-cap" data-i18n="pg.done">Скачано</span><span class="pg-stat-val" id="pgAmount"></span></div>
+              </div>
+              <div class="pg-foot">
+                <button class="btn" id="cancelBtn" type="button"><svg class="ico"><use href="#i-x"/></svg><span data-i18n="pg.cancel">Отменить</span></button>
+              </div>
+            </div>
+
+            <!-- done card -->
+            <div class="card done-card">
+              <div class="done-icon"><svg class="ico"><use href="#i-check"/></svg></div>
+              <div class="done-title" data-i18n="done.title">Отрезок сохранён</div>
+              <div class="done-file" id="doneFile"></div>
+              <div class="done-actions">
+                <button class="btn accent" type="button"><svg class="ico"><use href="#i-play"/></svg><span data-i18n="done.open">Открыть файл</span></button>
+                <button class="btn" type="button"><svg class="ico"><use href="#i-folder"/></svg><span data-i18n="done.folder">Показать в папке</span></button>
+              </div>
+              <div class="done-sep"></div>
+              <button class="btn" id="moreBtn" type="button"><svg class="ico"><use href="#i-plus"/></svg><span data-i18n="done.more">Нарезать ещё отрезок</span></button>
+              <div class="done-next" id="doneNext"></div>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
