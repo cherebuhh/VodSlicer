@@ -6,7 +6,11 @@
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>VodSlicer</RootNamespace>
     <AssemblyName>VodSlicer</AssemblyName>
+    <ApplicationIcon>Assets\VodSlicer.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.1.0</Version>
+    <Product>VodSlicer</Product>
+    <AssemblyTitle>VodSlicer</AssemblyTitle>
     <Platforms>x64</Platforms>
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <UseWinUI>true</UseWinUI>
@@ -27,5 +31,13 @@
   <ItemGroup>
     <ProjectReference Include="..\TwitchDownloaderCore\TwitchDownloaderCore.csproj" />
   </ItemGroup>
+
+  <!-- dotnet publish does not copy the WinUI compiled XAML resources (PRI/XBF) for unpackaged apps. -->
+  <Target Name="CopyWinUIResourcesToPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <_WinUIResourceFiles Include="$(TargetDir)**\*.pri;$(TargetDir)**\*.xbf" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_WinUIResourceFiles)" DestinationFiles="@(_WinUIResourceFiles->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>

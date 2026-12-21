@@ -17,6 +17,15 @@
 - Языки: русский и английский (переключаются на лету), тема: как в системе / светлая / тёмная
 - Настройки: язык, тема, число потоков загрузки, точность обрезки (точная / безопасная), путь к FFmpeg
 
+## Готовые сборки
+
+В разделе [Releases](https://github.com/cherebuhh/VodSlicer/releases) публикуются:
+
+- `VodSlicer-Setup-x.y.z.exe` — установщик (Inno Setup): ставит приложение в `Program Files`, создаёт ярлыки в меню «Пуск» и на рабочем столе;
+- `VodSlicer-x.y.z-win-x64-portable.zip` — портативная сборка: распакуйте в любую папку и запустите `VodSlicer.exe`.
+
+FFmpeg в комплект не входит — при первой нарезке приложение само предложит его скачать.
+
 ## FFmpeg
 
 Для сборки отрезка нужен `ffmpeg.exe`. Приложение ищет его так:
@@ -60,6 +69,17 @@ src\VodSlicer\bin\x64\Debug\net10.0-windows10.0.19041.0\VodSlicer.exe
 ```
 
 Релизная сборка: `-c Release` (путь `bin\x64\Release\...`).
+
+## Релизы
+
+Релиз собирается GitHub Actions при пуше тега `v*` (`.github/workflows/release.yml`): публикует self-contained `win-x64` сборку, упаковывает её в portable zip, собирает установщик из `installer/VodSlicer.iss` через Inno Setup и прикрепляет оба файла к GitHub Release. Вручную workflow можно запустить через `workflow_dispatch` — тогда он только сохранит артефакты сборки.
+
+Локально установщик собирается так:
+
+```powershell
+dotnet publish src/VodSlicer/VodSlicer.csproj -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:DebugType=none -p:DebugSymbols=false -o publish
+ISCC.exe /DMyAppVersion=0.1.0 installer/VodSlicer.iss
+```
 
 ## Лицензия
 

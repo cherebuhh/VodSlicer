@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Determine version
+        id: ver
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $version = "${{ github.ref_name }}".TrimStart("v")
+            $fileVersion = $version
+            $isTag = "true"
+          } else {
+            $version = "0.1.0-dev.${{ github.run_number }}"
+            $fileVersion = "0.1.0.${{ github.run_number }}"
+            $isTag = "false"
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "fileVersion=$fileVersion" >> $env:GITHUB_OUTPUT
+          "tag=$isTag" >> $env:GITHUB_OUTPUT
+          Write-Host "VodSlicer $version (file version: $fileVersion, release: $isTag)"
+
+      - name: Publish app (self-contained win-x64)
+        run: >
+          dotnet publish src/VodSlicer/VodSlicer.csproj -c Release -r win-x64
+          --self-contained true -p:Platform=x64
+          -p:DebugType=none -p:DebugSymbols=false
+          -o publish
+
+      - name: Create portable zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path publish\* -DestinationPath "dist\VodSlicer-${{ steps.ver.outputs.version }}-win-x64-portable.zip"
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe not found" }
+          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" "/DMyAppFileVersion=${{ steps.ver.outputs.fileVersion }}" "installer\VodSlicer.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: VodSlicer-${{ steps.ver.outputs.version }}
+          path: |
+            dist/*.exe
+            dist/*.zip
+
+      - name: Publish GitHub Release
+        if: steps.ver.outputs.tag == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.exe
+            dist/*.zip
+          generate_release_notes: true
