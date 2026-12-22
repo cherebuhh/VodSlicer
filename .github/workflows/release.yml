@@ -31,8 +31,10 @@ jobs:
             $fileVersion = $version
             $isTag = "true"
           } else {
-            $version = "0.1.0-dev.${{ github.run_number }}"
-            $fileVersion = "0.1.0.${{ github.run_number }}"
+            $base = ([regex]::Match((Get-Content "src/VodSlicer/VodSlicer.csproj" -Raw), "<Version>([^<]+)</Version>")).Groups[1].Value
+            if (-not $base) { $base = "0.1.0" }
+            $version = "$base-dev.${{ github.run_number }}"
+            $fileVersion = "$base.${{ github.run_number }}"
             $isTag = "false"
           }
           "version=$version" >> $env:GITHUB_OUTPUT

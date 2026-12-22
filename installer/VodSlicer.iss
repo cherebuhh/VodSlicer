@@ -3,7 +3,7 @@
 ; then compile with:  ISCC.exe /DMyAppVersion=0.1.0 installer\VodSlicer.iss
 
 #ifndef MyAppVersion
-  #define MyAppVersion "0.1.0"
+  #define MyAppVersion "0.1.1"
 #endif
 #ifndef MyAppFileVersion
   #define MyAppFileVersion MyAppVersion

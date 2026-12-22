@@ -108,7 +108,20 @@ public static class VodService
         }
 
         var m3u8 = M3U8.Parse(playlist);
-        var qualities = VideoQualities.FromM3U8(m3u8);
+
+        // Twitch puts geo-blocked / login-only renditions into the master playlist's
+        // "com.amazon.ivs.unavailable-media" session data, and VideoQualities.FromM3U8 merges them
+        // into the quality list. Such renditions are not downloadable (their playlist URLs return 403),
+        // so keep only streams that are actually listed in the playlist.
+        var availablePaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var stream in m3u8.Streams)
+        {
+            availablePaths.Add(stream.Path);
+        }
+
+        var qualities = VideoQualities.FromM3U8(m3u8)
+            .Where(q => availablePaths.Contains(q.Item.Path))
+            .ToList();
 
         // Some VODs expose vertical renditions ("1080p60-Portrait") next to the regular ones. Hide a portrait
         // rendition when the same quality is available in normal landscape form, so the list stays short.
