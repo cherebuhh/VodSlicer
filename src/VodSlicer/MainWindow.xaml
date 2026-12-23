@@ -65,6 +65,22 @@
                                 <TextBlock x:Name="TrimDescText" Style="{StaticResource SecondaryCaptionStyle}" TextWrapping="Wrap" />
                             </StackPanel>
 
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="SetFolderLabel" Style="{StaticResource SecondaryCaptionStyle}" />
+                                <TextBlock x:Name="SetFolderValue" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                <StackPanel Margin="0,2,0,0" Orientation="Horizontal" Spacing="8">
+                                    <Button x:Name="SetFolderBtn" Padding="10,5,12,6" Click="ChangeFolderBtn_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE8B7;" FontSize="14" />
+                                            <TextBlock x:Name="SetFolderBtnText" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="SetFolderResetBtn" Padding="10,5,12,6" Click="ResetFolderBtn_Click">
+                                        <TextBlock x:Name="SetFolderResetText" />
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+
                             <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
 
                             <StackPanel Spacing="3">
@@ -80,12 +96,14 @@
         </Grid>
 
         <!-- ============ Page ============ -->
-        <ScrollViewer
-            Grid.Row="1"
-            Padding="28,2,28,24"
-            HorizontalScrollBarVisibility="Disabled"
-            VerticalScrollBarVisibility="Auto">
-            <StackPanel Spacing="14">
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- page head + url row stay fixed so scrolling content never clips the heading -->
+            <StackPanel Margin="28,2,28,14" Spacing="14">
 
                 <!-- page head -->
                 <StackPanel Spacing="4">
@@ -138,6 +156,14 @@
                 </Grid>
 
                 <InfoBar x:Name="ErrorBar" IsClosable="True" IsOpen="False" Severity="Error" />
+            </StackPanel>
+
+            <!-- scrolling details -->
+            <ScrollViewer
+                Grid.Row="1"
+                Padding="28,0,28,24"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
 
                 <!-- main grid -->
                 <Grid ColumnSpacing="20">
@@ -575,7 +601,7 @@
                         </Border>
                     </Grid>
                 </Grid>
-            </StackPanel>
-        </ScrollViewer>
+            </ScrollViewer>
+        </Grid>
     </Grid>
 </Window>

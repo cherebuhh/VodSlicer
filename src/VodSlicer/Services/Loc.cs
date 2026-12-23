@@ -5,6 +5,15 @@ namespace VodSlicer.Services;
 /// <summary>Lightweight RU/EN localization for the single-window UI.</summary>
 public static class Loc
 {
+    // Declared before Strings: the set.about entry reads it while the dictionary is being initialised.
+    public static string AppVersion { get; } = GetAppVersion();
+
+    private static string GetAppVersion()
+    {
+        var v = typeof(Loc).Assembly.GetName().Version;
+        return v is null ? "0.0.0" : $"{v.Major}.{v.Minor}.{v.Build}";
+    }
+
     private static readonly Dictionary<string, (string Ru, string En)> Strings = new()
     {
         // title bar / common
@@ -103,10 +112,12 @@ public static class Loc
         ["trim.safe"] = ("Безопасная", "Safe"),
         ["trim.exact.desc"] = ("Точные границы, погрешность до кадра", "Exact boundaries, frame-accurate"),
         ["trim.safe.desc"] = ("По границам фрагментов Twitch: быстрее, но ± пара секунд", "Snaps to Twitch fragment boundaries: faster, but ± a couple of seconds"),
+        ["set.folder"] = ("Папка сохранения", "Save folder"),
+        ["folder.reset"] = ("Сбросить", "Reset"),
         ["set.ffmpeg"] = ("FFmpeg", "FFmpeg"),
         ["ffmpeg.found"] = ("Найден: {0}", "Found: {0}"),
         ["ffmpeg.missing"] = ("Не найден — скачается при первой нарезке", "Not found — will be downloaded on the first cut"),
-        ["set.about"] = ("VodSlicer 0.1.0 · на основе TwitchDownloaderCore (MIT)", "VodSlicer 0.1.0 · powered by TwitchDownloaderCore (MIT)"),
+        ["set.about"] = ($"VodSlicer {AppVersion} · на основе TwitchDownloaderCore (MIT)", $"VodSlicer {AppVersion} · powered by TwitchDownloaderCore (MIT)"),
     };
 
     public static string Lang { get; private set; } = "ru";

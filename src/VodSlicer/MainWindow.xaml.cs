@@ -349,7 +349,19 @@ public sealed partial class MainWindow : Window
         ((ComboBoxItem)TrimCombo.Items[0]).Content = Loc.T("trim.exact");
         ((ComboBoxItem)TrimCombo.Items[1]).Content = Loc.T("trim.safe");
         TrimDescText.Text = Loc.T(_settings.TrimMode == "safe" ? "trim.safe.desc" : "trim.exact.desc");
+        UpdateFolderUi();
         SyncSettingsSelections();
+    }
+
+    /// <summary>Keeps both the main folder row and the settings flyout's save-folder section in sync.</summary>
+    private void UpdateFolderUi()
+    {
+        var folder = _settings.ResolveFolder();
+        FolderDesc.Text = folder;
+        SetFolderValue.Text = folder;
+        ToolTipService.SetToolTip(FolderDesc, folder);
+        ToolTipService.SetToolTip(SetFolderValue, folder);
+        SetFolderResetBtn.Visibility = string.IsNullOrWhiteSpace(_settings.Folder) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     /// <summary>
@@ -489,6 +501,9 @@ public sealed partial class MainWindow : Window
         SetThemeLabel.Text = Loc.T("set.theme");
         SetThreadsLabel.Text = Loc.T("set.threads");
         SetTrimLabel.Text = Loc.T("set.trim");
+        SetFolderLabel.Text = Loc.T("set.folder");
+        SetFolderBtnText.Text = Loc.T("folder.change");
+        SetFolderResetText.Text = Loc.T("folder.reset");
         SetFfmpegLabel.Text = Loc.T("set.ffmpeg");
         SetAbout.Text = Loc.T("set.about");
 
@@ -500,7 +515,7 @@ public sealed partial class MainWindow : Window
     {
         if (_vod is null)
         {
-            FolderDesc.Text = _settings.ResolveFolder();
+            UpdateFolderUi();
             UpdateFfmpegStatus();
             return;
         }
@@ -513,7 +528,7 @@ public sealed partial class MainWindow : Window
         VideoViews.Text = Loc.FmtViews(_vod.ViewCount);
         VideoDuration.Text = Loc.FmtClock(_vod.LengthSeconds);
         ThumbDuration.Text = Loc.FmtClock(_vod.LengthSeconds);
-        FolderDesc.Text = _settings.ResolveFolder();
+        UpdateFolderUi();
         UpdateFfmpegStatus();
         RefreshTrimUi(syncInputs: true);
     }
@@ -928,11 +943,22 @@ public sealed partial class MainWindow : Window
             _settings.Folder = folder.Path;
             _settings.Save();
             RefreshDynamicUi();
+            UpdateFolderUi();
         }
         catch (Exception ex)
         {
             ShowError(Loc.T("sec.folder"), ex.Message);
         }
+    }
+
+    private void ResetFolderBtn_Click(object sender, RoutedEventArgs e)
+    {
+        if (_state is UiState.Loading or UiState.Downloading) return;
+
+        _settings.Folder = "";
+        _settings.Save();
+        RefreshDynamicUi();
+        UpdateFolderUi();
     }
 
     /* ================= download ================= */
