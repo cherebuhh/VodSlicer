@@ -123,6 +123,9 @@
                             x:Name="UrlBox"
                             MinHeight="34"
                             Padding="34,0,10,0"
+                            AllowDrop="False"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
                             KeyDown="UrlBox_KeyDown"
                             TextChanged="UrlBox_TextChanged" />
                         <FontIcon
@@ -403,6 +406,8 @@
                                                     Width="126"
                                                     MaxLength="8"
                                                     TextAlignment="Center"
+                                                    IsSpellCheckEnabled="False"
+                                                    IsTextPredictionEnabled="False"
                                                     KeyDown="TimeBox_KeyDown"
                                                     LostFocus="TimeBox_LostFocus"
                                                     TextChanged="TimeBox_TextChanged" />
@@ -412,6 +417,8 @@
                                                     Width="126"
                                                     MaxLength="8"
                                                     TextAlignment="Center"
+                                                    IsSpellCheckEnabled="False"
+                                                    IsTextPredictionEnabled="False"
                                                     KeyDown="TimeBox_KeyDown"
                                                     LostFocus="TimeBox_LostFocus"
                                                     TextChanged="TimeBox_TextChanged" />

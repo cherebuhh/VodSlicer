@@ -78,7 +78,7 @@ src\VodSlicer\bin\x64\Debug\net10.0-windows10.0.19041.0\VodSlicer.exe
 
 ```powershell
 dotnet publish src/VodSlicer/VodSlicer.csproj -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:DebugType=none -p:DebugSymbols=false -o publish
-ISCC.exe /DMyAppVersion=0.1.2 installer/VodSlicer.iss
+ISCC.exe /DMyAppVersion=0.1.3 installer/VodSlicer.iss
 ```
 
 ## Лицензия
