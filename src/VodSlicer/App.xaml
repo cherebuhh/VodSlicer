@@ -20,6 +20,7 @@
             <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#0078D4" Opacity="0.8" />
             <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="#28FFFFFF" />
             <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#0078D4" />
+            <SolidColorBrush x:Key="TextSelectionHighlightBrush" Color="#005A9E" />
             <SolidColorBrush x:Key="SystemFillColorAttentionBrush" Color="#0078D4" />
             <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#000000" />
             <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#80000000" />

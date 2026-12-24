@@ -183,6 +183,38 @@ public sealed partial class MainWindow : Window
 
     private static Color Rgb(byte r, byte g, byte b, byte a = 255) => Color.FromArgb(a, r, g, b);
 
+    /// <summary>
+    /// Selected text is painted in white (TextOnAccentFillColorSelectedTextBrush), so the selection highlight must
+    /// stay dark enough for it. Starts from the Windows accent and, when that colour is too light (white/pastel
+    /// accents), darkens it along the same hue until white text is readable again.
+    /// </summary>
+    private static Color SelectionHighlight(Color accent, bool dark, double minContrast = 4.5)
+    {
+        static double ContrastWithWhite(Color c) => 1.05 / (Luminance(c) + 0.05);
+
+        Color candidate;
+        if (ContrastWithWhite(accent) >= minContrast)
+        {
+            candidate = accent;
+        }
+        else
+        {
+            double lo = 0.0, hi = 1.0;
+            for (var i = 0; i < 24; i++)
+            {
+                var mid = (lo + hi) / 2;
+                var c = Rgb((byte)Math.Round(accent.R * mid), (byte)Math.Round(accent.G * mid), (byte)Math.Round(accent.B * mid));
+                if (ContrastWithWhite(c) >= minContrast) lo = mid;
+                else hi = mid;
+            }
+            candidate = Rgb((byte)Math.Round(accent.R * lo), (byte)Math.Round(accent.G * lo), (byte)Math.Round(accent.B * lo));
+        }
+
+        // On the dark theme the selection must also stand out from the dark field: a near-black accent would
+        // otherwise paint an invisible highlight, so fall back to a neutral grey.
+        return dark && Luminance(candidate) < 0.08 ? Rgb(118, 118, 118) : candidate;
+    }
+
     /// <summary>Updates a brush from the accent palette declared in App.xaml.</summary>
     private static void SetAccentBrush(string key, Color color, double opacity = 1.0)
     {
@@ -296,7 +328,11 @@ public sealed partial class MainWindow : Window
             SetAccentBrush("AccentFillColorDefaultBrush", fill);
             SetAccentBrush("AccentFillColorSecondaryBrush", fill, 0.9);
             SetAccentBrush("AccentFillColorTertiaryBrush", fill, 0.8);
-            SetAccentBrush("AccentFillColorSelectedTextBackgroundBrush", attention);
+            // Text selection always carries white glyphs, so it uses a contrast-safe copy of the accent instead
+            // of the accent fill used by buttons.
+            var selection = SelectionHighlight(accent, dark);
+            SetAccentBrush("AccentFillColorSelectedTextBackgroundBrush", selection);
+            SetAccentBrush("TextSelectionHighlightBrush", selection);
             SetAccentBrush("SystemFillColorAttentionBrush", attention);
             SetAccentBrush("AccentTextFillColorPrimaryBrush", textPrimary);
             SetAccentBrush("AccentTextFillColorSecondaryBrush", textSecondary);

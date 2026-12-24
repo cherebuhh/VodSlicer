@@ -1,9 +1,9 @@
 ; Inno Setup script for VodSlicer (unpackaged, self-contained x64 build).
 ; Build the app into ..\publish first (see .github/workflows/release.yml or README),
-; then compile with:  ISCC.exe /DMyAppVersion=0.1.3 installer\VodSlicer.iss
+; then compile with:  ISCC.exe /DMyAppVersion=0.1.4 installer\VodSlicer.iss
 
 #ifndef MyAppVersion
-  #define MyAppVersion "0.1.3"
+  #define MyAppVersion "0.1.4"
 #endif
 #ifndef MyAppFileVersion
   #define MyAppFileVersion MyAppVersion

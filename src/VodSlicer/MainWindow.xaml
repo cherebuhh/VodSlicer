@@ -122,10 +122,14 @@
                         <TextBox
                             x:Name="UrlBox"
                             MinHeight="34"
-                            Padding="34,0,10,0"
+                            Padding="34,4,10,4"
                             AllowDrop="False"
                             IsSpellCheckEnabled="False"
                             IsTextPredictionEnabled="False"
+                            ScrollViewer.HorizontalScrollMode="Disabled"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                            SelectionHighlightColor="{StaticResource TextSelectionHighlightBrush}"
+                            SelectionHighlightColorWhenNotFocused="{StaticResource TextSelectionHighlightBrush}"
                             KeyDown="UrlBox_KeyDown"
                             TextChanged="UrlBox_TextChanged" />
                         <FontIcon
@@ -408,6 +412,8 @@
                                                     TextAlignment="Center"
                                                     IsSpellCheckEnabled="False"
                                                     IsTextPredictionEnabled="False"
+                                                    SelectionHighlightColor="{StaticResource TextSelectionHighlightBrush}"
+                                                    SelectionHighlightColorWhenNotFocused="{StaticResource TextSelectionHighlightBrush}"
                                                     KeyDown="TimeBox_KeyDown"
                                                     LostFocus="TimeBox_LostFocus"
                                                     TextChanged="TimeBox_TextChanged" />
@@ -419,6 +425,8 @@
                                                     TextAlignment="Center"
                                                     IsSpellCheckEnabled="False"
                                                     IsTextPredictionEnabled="False"
+                                                    SelectionHighlightColor="{StaticResource TextSelectionHighlightBrush}"
+                                                    SelectionHighlightColorWhenNotFocused="{StaticResource TextSelectionHighlightBrush}"
                                                     KeyDown="TimeBox_KeyDown"
                                                     LostFocus="TimeBox_LostFocus"
                                                     TextChanged="TimeBox_TextChanged" />
